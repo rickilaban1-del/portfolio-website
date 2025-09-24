@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <style>
+        /* Example CSS, চাইলে customize করতে পারো */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f2f2f2;
+        }
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        section {
+            padding: 20px;
+        }
+        .project {
+            background: white;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .project h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ricki Bro - Professional Portfolio</h1>
+    <p>Portfolio based on CV</p>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>Write about yourself here. You can copy info from your CV.</p>
+</section>
+
+<section id="projects">
+    <h2>My Projects</h2>
+    <div id="project-list"></div>
+</section>
+
+<script>
+    // Example JS for adding projects dynamically
+    const projects = [
+        {
+            title: "Project 1",
+            description: "Description of project 1",
+            link: "#"
+        },
+        {
+            title: "Project 2",
+            description: "Description of project 2",
+            link: "#"
+        }
+        // আরো project add করতে পারো
+    ];
+
+    const projectList = document.getElementById('project-list');
+
+    projects.forEach(project => {
+        const div = document.createElement('div');
+        div.className = 'project';
+        div.innerHTML = `
+            <h3>${project.title}</h3>
+            <p>${project.description}</p>
+            <a href="${project.link}" target="_blank">View Project</a>
+        `;
+        projectList.appendChild(div);
+    });
+</script>
+
+</body>
+</html>
